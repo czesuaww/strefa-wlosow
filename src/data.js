@@ -30,41 +30,144 @@ export const SOCIALS = [
   { name: 'Facebook', url: 'https://www.facebook.com/fryzjer.mobilny.aga.olszowka' },
 ]
 
+// Oceny przepisane ręcznie z wizytówek Google (stan na 28.12.2026) — same się nie
+// aktualizują. Link prowadzi do opinii w Google, gdzie zawsze widać aktualny stan.
 export const RATINGS = [
-  { value: '5,0', count: '56 opinii', place: 'Strefa Włosów' },
-  { value: '4,6', count: '29 opinii', place: 'MB Salon Fryzur' },
+  {
+    person: 'Aga',
+    place: 'Strefa Włosów',
+    value: '5,0',
+    count: '56 opinii',
+    url: 'https://www.google.com/maps/place//data=!4m4!3m3!1s0x473daf0d7247774b:0x6518261bdc729aac!9m1!1b1?hl=pl',
+  },
+  {
+    person: 'Gosia',
+    place: 'MB Salon Fryzur',
+    value: '4,6',
+    count: '29 opinii',
+    url: 'https://www.google.com/maps/place//data=!4m4!3m3!1s0x472367df00451419:0x58b28a1968b92f93!9m1!1b1?hl=pl',
+  },
 ]
 
+// Prawdziwe opinie z wizytówek Google, wszystkie z oceną 5. Słowa klientów zostają bez
+// zmian: poprawiamy tylko pisownię i interpunkcję, a skrót oznaczamy „…”.
+// person mówi, o kim jest opinia: 'Aga' albo 'Gosia' (nazwa salonu bierze się z RATINGS).
+// Strona główna losuje z tej listy 6 opinii; nową wystarczy dopisać na końcu.
 export const REVIEWS = [
   {
-    text: 'Polecam z całego serca Panią Agnieszkę — przemiła osoba i świetnie wykonuje usługi. Mając włosy blond byłam u mnóstwa fryzjerów i nikt nigdy nie zrobił mi tak dobrego koloru.',
     name: 'Natalia Kaliniecka',
-    source: 'Google',
+    person: 'Aga',
+    text: 'Polecam z całego serca Panią Agnieszkę, przemiła osoba i świetnie wykonuje usługi. Ja mając włosy blond byłam u mnóstwa fryzjerów i nikt nie zrobił mi nigdy tak dobrego rozjaśnienia.',
   },
   {
-    text: 'Przesympatyczna Pani, niska cena i wysoka jakość obsługi oraz warsztatu! Serdecznie polecam i chętnie umówię następny termin, jeśli tylko będę w pobliżu.',
     name: 'Ignacy',
-    source: 'Google',
+    person: 'Aga',
+    text: 'Przesympatyczna Pani, niska cena i wysoka jakość obsługi oraz warsztatu! Serdecznie polecam i chętnie umówię następny termin, jeśli tylko będę w pobliżu.',
   },
   {
-    text: 'Bardzo polecam Agę — świetny fryzjer, pełen pasji i zaangażowania, cierpliwy i dbający o każdy detal. Zawsze wychodzę bardzo zadowolona.',
     name: 'Agnieszka Dziedzic',
-    source: 'Google',
+    person: 'Aga',
+    text: 'Bardzo polecam Agę, świetny fryzjer, pełen pasji i zaangażowania, cierpliwy i dbający o każdy detal, zawsze wychodzę bardzo zadowolona i nawet bez patrzenia w lustro wiem, że efekt będzie wow…',
   },
   {
-    text: 'Salon fryzur MB to miejsce, w którym profesjonalizm łączy się z prawdziwą pasją do fryzjerstwa. Miałam przyjemność skorzystać z usług Pani Gosi już kilkukrotnie.',
     name: 'Mariola',
-    source: 'Google, MB Salon Fryzur',
+    person: 'Gosia',
+    text: 'Miałam przyjemność skorzystać z usług Pani Gosi już kilkukrotnie i za każdym razem byłam zachwycona. Jej precyzja, kreatywność i umiejętności techniczne są na najwyższym poziomie.',
   },
   {
-    text: 'Wspaniałe miejsce, w którym można się odprężyć. Łatwy dojazd, parking pod salonem. Właścicielka to jednym słowem Czarodziejka! Kolor, który mi zrobiła — rewelacja.',
     name: 'Amanda J',
-    source: 'Google',
+    person: 'Gosia',
+    text: 'Wspaniałe miejsce, w którym można się odprężyć… Właścicielka to jednym słowem Czarodziejka! Kolor, który mi wyczarowała, PETARDA!',
   },
   {
-    text: 'Super podejście do klienta. Na start dostałam pyszną kawkę. Do tego świetna fryzura — na pewno wrócę.',
+    name: 'Klaudia Lis',
+    person: 'Aga',
+    text: 'Byłam już dwa razy i za każdym razem wychodziłam z salonu bardzo zadowolona! Fryzjerka świetnie słucha, doradza i naprawdę zna się na rzeczy – zarówno cięcie, jak i koloryzacja były dokładnie takie, jak chciałam (a nawet lepsze!).',
+  },
+  {
+    name: 'Karolina',
+    person: 'Aga',
+    text: 'Dawno nie byłam tak zadowolona z upięcia. Wyglądało suuuper, a trzymało się jeszcze lepiej, bez tony lakieru i sztywnych włosów. Polecam!',
+  },
+  {
+    name: 'Kasia Skocz',
+    person: 'Aga',
+    text: 'Wspaniała, luźna atmosfera sprawia, że można się w pełni zrelaksować, a efekt usługi przerósł moje oczekiwania. Włosy wyglądają obłędnie, a cała wizyta była po prostu miłym doświadczeniem.',
+  },
+  {
+    name: 'Justyna Przetacznik',
+    person: 'Aga',
+    text: 'Polecam z całego serca, dziewczyny tworzą cuda, fryzura trzymała się całą noc, była piękna i trwała.',
+  },
+  {
+    name: 'Weronika',
+    person: 'Aga',
+    text: 'Serdecznie polecam! Piękne wykonanie, profesjonalne podejście i przemiła atmosfera.',
+  },
+  {
+    name: 'Kasia Jarosz',
+    person: 'Aga',
+    text: 'Z całego serca polecam ten zakład fryzjerski. Pełen profesjonalizm.',
+  },
+  {
+    name: 'Kinga Rakowska',
+    person: 'Aga',
+    text: 'Super atmosfera, przytulny salon i, co najważniejsze, piękne włoski!',
+  },
+  {
+    name: 'Basia Bbk',
+    person: 'Aga',
+    text: 'Super fryzjerka. Super dobrany kolor. W końcu kolor się trzyma długo na włosach. Fryzjer słucha klienta, potrafi dobrze doradzić. W końcu nie boję się efektu po farbowaniu.',
+  },
+  {
+    name: 'Marta Palar',
+    person: 'Aga',
+    text: 'Polecam Agę, bardzo miła, super podejście do klienta.',
+  },
+  {
+    name: 'Ewelina Maziarz',
+    person: 'Aga',
+    text: 'Bardzo miła dziewczyna, super podejście do klienta, jestem bardzo zadowolona z koloryzacji.',
+  },
+  {
+    name: 'Imxpatrycjaa',
+    person: 'Aga',
+    text: 'Aga jest stworzona do bycia fryzjerem! Byłam raz i od razu wiedziałam, że wrócę na kolejną wizytę! Włosy zrobione dokładnie takie, jak chciałam, potrafi doradzić, dobrać kolor.',
+  },
+  {
+    name: 'Karolina Gazda',
+    person: 'Gosia',
+    text: 'Jestem bardzo zadowolona z koloryzacji wykonanej w tym salonie. Gosia sprawiła, że zwykła dotąd koloryzacja włosów okazała się super metamorfozą.',
+  },
+  {
+    name: 'Aleksandra Dzirba',
+    person: 'Gosia',
+    text: 'Pani Małgorzata robi świetną robotę, doradza oraz wysłuchuje klientek i ich oczekiwań. Po wizycie w salonie włosy są odmienione na nowo, a Pani Małgorzata potrafi zdziałać cuda.',
+  },
+  {
+    name: 'Milena Derdziuk',
+    person: 'Gosia',
+    text: 'Bardzo polecam! Gosia jest przesympatyczną osobą… efekt jest WOW i, co najważniejsze, Gosia znajdzie zawsze odpowiedni termin i godzinę!',
+  },
+  {
+    name: 'Aleksandra Gałka',
+    person: 'Gosia',
+    text: 'Pełen profesjonalizm i cudowna atmosfera. Kiedy są jakieś wątpliwości, Gosia na pewno doradzi, a efekt końcowy jest WOW.',
+  },
+  {
+    name: 'Agnieszka Bondyra',
+    person: 'Gosia',
+    text: 'Pani Gosia to profesjonalistka. Efekt koloryzacji przerósł moje oczekiwania. Wyszło genialnie! Jakość obsługi na najwyższym poziomie i przemiła atmosfera.',
+  },
+  {
     name: 'Anita Pokrzywa',
-    source: 'Google',
+    person: 'Gosia',
+    text: 'Super podejście do klienta. Na start dostałam pyszną kawkę. Dobrze oceniono stan moich włosów. Idealne cięcie i super dobrany kolor, wszystko na plus.',
+  },
+  {
+    name: 'Katarzyna Helman',
+    person: 'Gosia',
+    text: 'Miła atmosfera w salonie, usługa wykonana profesjonalnie. Jestem zadowolona, a Gosia jest miła i potrafi dużo doradzić.',
   },
 ]
 

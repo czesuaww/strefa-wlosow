@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Photo from '../components/Photo'
 import CallButtons from '../components/CallButtons'
@@ -19,7 +20,33 @@ const SERVICES = [
   },
 ]
 
+const PLACES = Object.fromEntries(RATINGS.map(({ person, place }) => [person, place]))
+const SHOWN_REVIEWS = 6
+let drawnReviews = null
+
+// Losowanie dopiero w przeglądarce: gotowy HTML zawsze ma pierwsze opinie z listy, więc
+// zgadza się z Reactem. Zestaw zmienia się przy każdym wejściu na stronę, a przy
+// przechodzeniu między zakładkami zostaje ten sam.
+function useRandomReviews() {
+  const [reviews, setReviews] = useState(drawnReviews ?? REVIEWS.slice(0, SHOWN_REVIEWS))
+
+  useEffect(() => {
+    if (!drawnReviews) {
+      const pool = [...REVIEWS]
+      drawnReviews = Array.from(
+        { length: SHOWN_REVIEWS },
+        () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
+      )
+    }
+    setReviews(drawnReviews)
+  }, [])
+
+  return reviews
+}
+
 export default function Home() {
+  const reviews = useRandomReviews()
+
   return (
     <>
       <div className="hero">
@@ -37,10 +64,13 @@ export default function Home() {
           <CallButtons />
           <Link to="/oferta" className="link-underline">Zobacz cennik</Link>
           <ul className="hero-stats">
-            {RATINGS.map(({ value, count, place }) => (
-              <li key={place}>
-                <div className="hero-stat-value"><span aria-hidden="true">★</span> {value}</div>
-                <div className="hero-stat-label">{place}<br />Google · {count}</div>
+            {RATINGS.map(({ person, place, value, count, url }) => (
+              <li key={person}>
+                <a href={url} className="hero-stat" target="_blank" rel="noreferrer">
+                  <span className="hero-stat-value"><span aria-hidden="true">★</span> {value}</span>
+                  <span className="hero-stat-label">{person} · {place}</span>
+                  <span className="hero-stat-label hero-stat-link">Google · {count}</span>
+                </a>
               </li>
             ))}
           </ul>
@@ -98,12 +128,13 @@ export default function Home() {
           <h2>Co mówią nasi klienci</h2>
         </div>
         <div className="card-grid reviews-grid">
-          {REVIEWS.map(({ text, name, source }) => (
+          {reviews.map(({ text, name, person }) => (
             <figure className="card review-card" key={name}>
               <div className="stars" role="img" aria-label="Ocena: 5 na 5">★★★★★</div>
               <blockquote>{text}</blockquote>
               <figcaption>
-                <strong>{name}</strong> · {source}
+                <strong>{name}</strong> · Google
+                <span className="review-about">{person} · {PLACES[person]}</span>
               </figcaption>
             </figure>
           ))}
