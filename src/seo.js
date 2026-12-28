@@ -8,7 +8,7 @@ export const PAGES = {
   '/': {
     title: 'Fryzjer Brzostek — salon fryzjerski Strefa Włosów',
     description:
-      'Salon fryzjerski w centrum Brzostku. Strzyżenie damskie, męskie i dziecięce, koloryzacja, balayage i upięcia. Zadzwoń do Agi lub Gosi i umów wizytę.',
+      'Salon fryzjerski w Brzostku. Strzyżenie damskie, męskie i dziecięce, koloryzacja, balayage i upięcia. Zadzwoń do Agi lub Gosi i umów wizytę.',
   },
   '/oferta': {
     title: 'Cennik fryzjera, Brzostek — salon Strefa Włosów',
@@ -28,7 +28,7 @@ export const PAGES = {
   '/o-nas': {
     title: 'O nas: Aga i Gosia — salon Strefa Włosów w Brzostku',
     description:
-      'Poznaj Strefę Włosów, salon fryzjerski w sercu Brzostku, i jego współzałożycielki: Agę Olszówkę i Małgorzatę Borowską.',
+      'Poznaj Strefę Włosów, salon fryzjerski w Brzostku, i jego współzałożycielki: Agę Olszówkę i Małgorzatę Borowską.',
   },
   '/kontakt': {
     title: 'Kontakt i godziny otwarcia — fryzjer Strefa Włosów, Brzostek',

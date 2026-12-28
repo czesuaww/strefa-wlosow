@@ -66,9 +66,9 @@ export default function Home() {
             Twoje włosy{' '}<br />w dobrych rękach
           </h1>
           <p className="hero-lead">
-            Dwie stylistki, jeden salon w sercu Brzostku. Nowoczesne koloryzacje,
-            precyzyjne strzyżenia i stylizacje na każdą okazję — dla kobiet,
-            mężczyzn i dzieci.
+            Dwie stylistki, jeden salon. Nowoczesne koloryzacje, precyzyjne
+            strzyżenia i stylizacje na każdą okazję —{' '}
+            <span className="nowrap">dla kobiet, mężczyzn i dzieci.</span>
           </p>
           <CallPlates />
           <Link to="/oferta" className="link-underline">Zobacz cennik</Link>
@@ -118,7 +118,7 @@ export default function Home() {
             <p className="eyebrow">Poznaj nas</p>
             <h2>Aga i Gosia,{' '}<br />współzałożycielki</h2>
             <p>
-              <strong>Aga Olszówka</strong> — mistrzyni koloryzacji i pracy z blondami.
+              <strong>Aga Olszówka</strong> — specjalistka od blondów i koloryzacji.
               Cierpliwa, dokładna i dbająca o każdy detal.
             </p>
             <p>
@@ -152,7 +152,7 @@ export default function Home() {
 
       <Cta title="Zapraszamy do Strefy Włosów">
         {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city} — parter budynku, w którym
-        znajdziesz też Żabkę <span className="nowrap">i kebab</span> Desperados.{' '}<br />
+        znajdziesz też Żabkę <span className="nowrap">i Kebab</span> Desperado.{' '}<br />
         <span className="nowrap">Pn–pt 8:00–18:00</span>,{' '}
         <span className="nowrap">sob. 8:00–14:00</span>.{' '}<br />
         <Link to="/kontakt" className="cta-link">Dojazd i godziny otwarcia →</Link>

@@ -257,7 +257,7 @@ export const FAQ = [
   },
   {
     q: 'Gdzie zaparkować?',
-    a: 'Parking jest przy salonie. Znajdziesz nas na parterze budynku, w którym są Żabka i kebab Desperados.',
+    a: 'Na parkingu przy salonie. Jadąc od rynku w stronę Pilzna, szukaj budynku, w którym są Żabka i Kebab Desperado.',
   },
 ]
 

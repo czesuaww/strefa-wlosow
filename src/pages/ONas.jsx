@@ -21,17 +21,17 @@ export default function ONas() {
   return (
     <>
       <div className="about-hero">
-        <div>
+        <div className="about-text">
           <p className="eyebrow">O nas</p>
-          <h1>Strefa Włosów{' '}<br />w sercu Brzostku</h1>
+          <h1>Strefa Włosów w&nbsp;Brzostku</h1>
           <p>
-            Strefa Włosów to Twój sprawdzony salon fryzjerski w Brzostku. Zapraszamy
-            kobiety, mężczyzn i dzieci — specjalizujemy się w nowoczesnych
-            koloryzacjach, precyzyjnym strzyżeniu oraz stylizacji włosów na każdą okazję.
+            To Twój sprawdzony salon fryzjerski. Zapraszamy kobiety, mężczyzn
+            i&nbsp;dzieci&nbsp;— specjalizujemy się w&nbsp;nowoczesnych koloryzacjach,
+            precyzyjnym strzyżeniu oraz stylizacji włosów na każdą okazję.
           </p>
           <p>
-            Znajdziesz nas na parterze budynku, w którym mieści się Żabka oraz kebab
-            Desperados — w samym centrum Brzostku. Parking jest przy salonie.
+            Znajdziesz nas przy drodze na Pilzno, na parterze budynku, w&nbsp;którym są
+            Żabka i&nbsp;Kebab Desperado. Parking jest przy salonie.
           </p>
         </div>
         <div className="about-hero-img photo-frame">

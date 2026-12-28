@@ -10,7 +10,7 @@ export default function Kontakt() {
         <h1>Umów wizytę</h1>
         <p className="lead">
           Zadzwoń do wybranej stylistki albo po prostu wpadnij do salonu —
-          jesteśmy w samym centrum Brzostku.
+          jesteśmy dwie minuty autem od rynku.
         </p>
       </div>
 
@@ -29,9 +29,9 @@ export default function Kontakt() {
             <h2 className="card-label">Adres</h2>
             <address>{ADDRESS.street}<br />{ADDRESS.postalCode} {ADDRESS.city}</address>
             <p className="contact-note">
-              Parter budynku, w którym znajdują się Żabka i kebab Desperados,
-              parking przy salonie. Brzostek leży przy drodze krajowej nr 73,
-              między Pilznem a Jasłem.
+              Parter budynku, w którym są Żabka i&nbsp;Kebab Desperado, parking przy
+              salonie. Od rynku to 1,5&nbsp;km drogą krajową nr&nbsp;73 w stronę Pilzna.
+              Jadąc z Pilzna, trafisz do nas jeszcze przed rynkiem.
             </p>
           </div>
 

@@ -31,7 +31,7 @@ function LengthTable({ caption, rows }) {
 export default function Oferta() {
   return (
     <>
-      <div className="about-hero">
+      <div className="offer-hero">
         <div>
           <p className="eyebrow">Fryzjer w Brzostku</p>
           <h1>Oferta i cennik</h1>
