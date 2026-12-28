@@ -29,8 +29,9 @@ export default function Kontakt() {
             <h2 className="card-label">Adres</h2>
             <address>{ADDRESS.street}<br />{ADDRESS.postalCode} {ADDRESS.city}</address>
             <p className="contact-note">
-              Parter budynku, w którym znajdują się Żabka i kebab Desperados.
-              Parking przy salonie.
+              Parter budynku, w którym znajdują się Żabka i kebab Desperados,
+              parking przy salonie. Brzostek leży przy drodze krajowej nr 73,
+              między Pilznem a Jasłem.
             </p>
           </div>
 

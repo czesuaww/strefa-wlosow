@@ -4,7 +4,8 @@ export const PHONES = {
 }
 
 export const ADDRESS = {
-  street: 'ul. 11 Listopada 76',
+  // Zapis taki sam jak w wizytówce Google — zgodność pomaga w lokalnym SEO.
+  street: '11-go Listopada 76',
   postalCode: '39-230',
   city: 'Brzostek',
 }
@@ -23,12 +24,14 @@ export const HOURS = [
   { label: 'Niedziela', short: 'Niedziela', hours: 'zamknięte' },
 ]
 
-// Wpisz adresy profili salonu, a linki pojawią się w stopce i na stronie Kontakt, np.:
-// { name: 'Facebook', url: 'https://www.facebook.com/nazwa-profilu' }
-export const SOCIALS = []
+// Linki pojawiają się w stopce, na stronie Kontakt i w danych dla Google.
+// Facebook to profil, do którego prowadzi wizytówka Google salonu.
+export const SOCIALS = [
+  { name: 'Facebook', url: 'https://www.facebook.com/fryzjer.mobilny.aga.olszowka' },
+]
 
 export const RATINGS = [
-  { value: '5,0', count: '52 opinie', place: 'Strefa Włosów' },
+  { value: '5,0', count: '56 opinii', place: 'Strefa Włosów' },
   { value: '4,6', count: '29 opinii', place: 'MB Salon Fryzur' },
 ]
 

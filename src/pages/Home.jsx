@@ -97,7 +97,7 @@ export default function Home() {
           <p className="eyebrow">Opinie z Google</p>
           <h2>Co mówią nasi klienci</h2>
         </div>
-        <div className="card-grid">
+        <div className="card-grid reviews-grid">
           {REVIEWS.map(({ text, name, source }) => (
             <figure className="card review-card" key={name}>
               <div className="stars" role="img" aria-label="Ocena: 5 na 5">★★★★★</div>
@@ -120,7 +120,9 @@ export default function Home() {
         )}
       >
         {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city} — parter budynku, w którym
-        znajdziesz też Żabkę i kebab Desperados. Pn–pt 8:00–18:00, sob. 8:00–14:00.
+        znajdziesz też Żabkę i kebab Desperados.{' '}
+        <span className="nowrap">Pn–pt 8:00–18:00</span>,{' '}
+        <span className="nowrap">sob. 8:00–14:00</span>.
       </Cta>
     </>
   )

@@ -6,7 +6,15 @@ import './index.css'
 
 const root = document.getElementById('root')
 const base = import.meta.env.BASE_URL
-const path = `/${window.location.pathname.slice(base.length)}`
+
+// GitHub Pages podaje też /oferta.html, a ktoś może wpisać /oferta/ — sprowadzamy
+// takie adresy do trasy, inaczej router pokazałby „Nie ma takiej strony”.
+const raw = window.location.pathname.slice(base.length)
+const clean = raw.replace(/(^|\/)index\.html$|\.html$|\/+$/g, '')
+if (clean !== raw) {
+  window.history.replaceState(null, '', base + clean + window.location.search + window.location.hash)
+}
+const path = `/${clean}`
 
 const app = (
   <StrictMode>

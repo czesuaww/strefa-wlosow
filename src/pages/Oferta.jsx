@@ -10,7 +10,7 @@ function LengthTable({ caption, rows }) {
         <caption className="visually-hidden">{caption} — ceny w zł według długości włosów</caption>
         <thead>
           <tr>
-            <th scope="col">Długość włosów</th>
+            <th scope="col">Długość</th>
             {LENGTHS.map((n) => <th scope="col" key={n}>{n}</th>)}
           </tr>
         </thead>
@@ -31,17 +31,17 @@ function LengthTable({ caption, rows }) {
 export default function Oferta() {
   return (
     <>
-      <div className="page-head">
-        <p className="eyebrow">Oferta i cennik</p>
-        <h1>Nasze usługi</h1>
-        <p className="lead">
-          Przy koloryzacji, zabiegach i trwałej cena zależy od długości włosów
-          w skali 1–4. Zadzwoń, a dobierzemy usługę do Twoich włosów.
-        </p>
-      </div>
-
-      <section className="length-guide">
-        <figure>
+      <div className="about-hero">
+        <div>
+          <p className="eyebrow">Fryzjer w Brzostku</p>
+          <h1>Oferta i cennik</h1>
+          <p>
+            Przy koloryzacji, zabiegach i trwałej cena zależy od długości włosów{' '}
+            <span className="nowrap">w skali 1–4.</span> Zadzwoń, a dobierzemy usługę
+            do Twoich włosów.
+          </p>
+        </div>
+        <figure className="length-guide">
           <div className="length-guide-ring">
             <img
               src={`${import.meta.env.BASE_URL}dlugosc-wlosow.webp`}
@@ -55,7 +55,7 @@ export default function Oferta() {
             Skala długości włosów <strong>1–4</strong> — od krótkich (1) po bardzo długie (4)
           </figcaption>
         </figure>
-      </section>
+      </div>
 
       <section className="offer-grid" aria-label="Cennik">
         {OFFER.map(({ title, desc, lengthItems, items, note }) => (
@@ -81,7 +81,8 @@ export default function Oferta() {
 
       <Cta title="Nie widzisz swojej usługi?">
         Zapytaj telefonicznie, na przykład o strzyżenie dziecięce, modelowanie albo
-        dekoloryzację. Możesz też wpaść do salonu: {ADDRESS.street}, {ADDRESS.city}.
+        dekoloryzację. Możesz też wpaść do salonu:{' '}
+        <span className="nowrap">{ADDRESS.street}</span>, {ADDRESS.city}.
       </Cta>
     </>
   )
