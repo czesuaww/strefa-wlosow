@@ -4,3 +4,5 @@ dist/
 .idea/
 .claude/
 *.png
+!public/*.png
+.prerender/

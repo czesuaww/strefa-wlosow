@@ -8,28 +8,29 @@ Odtworzona 1:1 z projektów `design_handoff_strefa_wlosow`.
 ```bash
 npm install
 npm run dev      # serwer deweloperski (http://localhost:5173)
-npm run build    # build produkcyjny do dist/
+npm run build    # build do dist/ + gotowy HTML każdej podstrony
 npm run preview  # podgląd builda
 ```
 
 ## Struktura
 
-- `src/pages/` — podstrony: Home, Oferta, Galeria (Aga/Gosia), ONas, Kontakt
-- `src/components/` — Nav, Footer (3 warianty), Photo (placeholder zdjęć)
-- `src/data.js` — treści: telefony, adres, cennik, opinie, kafelki galerii
-- `src/index.css` — wszystkie style (tokeny kolorów i typografii w `:root`)
+- `src/pages/` — podstrony: Home, Oferta, Galeria (Aga/Gosia), ONas, Kontakt, NotFound
+- `src/components/` — Nav, Footer, Photo, Cta, CallButtons, CallBar (pasek na telefonie), Directions (mapa)
+- `src/data.js` — treści: telefony, adres, godziny, cennik, opinie, częste pytania, galeria
+- `src/seo.js` — tytuły i opisy podstron, dane o salonie dla Google
+- `src/index.css` — wszystkie style (tokeny w `:root`), `src/fonts/` — fonty
+- `scripts/prerender.mjs` — zamienia build na osobny plik HTML dla każdej podstrony
 
 ## Podmiana treści
 
-- **Zdjęcia**: komponent `<Photo />` pokazuje szary placeholder, dopóki nie
-  dostanie `src` — np. `<Photo src="/img/salon.jpg" alt="Wnętrze salonu" />`.
-  Pliki najlepiej wrzucić do `public/img/`.
-- **Ceny**: `src/data.js` → `OFFER` (ceny są przykładowe).
-- **Linki social**: `src/components/Footer.jsx` i `src/pages/Kontakt.jsx`
-  (obecnie wskazują na facebook.com / instagram.com — podmienić na profile salonu).
+- **Zdjęcia**: `<Photo />` pokazuje ramkę z monogramem, dopóki nie dostanie `src`,
+  np. `<Photo src={`${import.meta.env.BASE_URL}img/salon.webp`} alt="Wnętrze salonu" />`.
+  Pliki wrzucaj do `public/img/`, najlepiej jako `.webp` do 1200 px szerokości.
+- **Ceny, godziny, pytania**: `src/data.js`.
+- **Facebook i Instagram**: `src/data.js` → `SOCIALS`. Linki pojawią się po wpisaniu adresów.
+- **Nowa podstrona**: trasa w `src/App.jsx` oraz tytuł i opis w `src/seo.js` → `PAGES`.
+- **Własna domena**: `SITE_URL` w `src/seo.js` i `base` w `vite.config.js`.
 
 ## Routing
 
 `/` · `/oferta` · `/galeria/aga` · `/galeria/gosia` · `/o-nas` · `/kontakt`
-
-Breakpoint mobilny: 840px (przeniesiony 1:1 z prototypów).

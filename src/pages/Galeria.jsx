@@ -1,60 +1,56 @@
-import { Link, useParams, Navigate } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Photo from '../components/Photo'
-import Footer from '../components/Footer'
+import Cta from '../components/Cta'
+import NotFound from './NotFound'
 import { GALLERIES } from '../data'
 
 export default function Galeria() {
-  const { stylistka = 'aga' } = useParams()
+  const { stylistka } = useParams()
   const data = GALLERIES[stylistka]
-  if (!data) return <Navigate to="/galeria/aga" replace />
-
-  const other = stylistka === 'aga' ? 'gosia' : 'aga'
+  if (!data) return <NotFound />
 
   return (
     <>
-      <header className="page-head" style={{ paddingBottom: 40 }}>
-        <p className="eyebrow">GALERIA</p>
+      <div className="page-head">
+        <p className="eyebrow">Galeria</p>
         <h1>{data.heading}</h1>
-        <p className="lead" style={{ maxWidth: '52ch', marginBottom: 32 }}>{data.lead}</p>
-        <div className="gallery-switch">
-          <Link to="/galeria/aga" className={stylistka === 'aga' ? 'active' : ''}>Aga</Link>
-          <Link to="/galeria/gosia" className={stylistka === 'gosia' ? 'active' : ''}>Gosia</Link>
-        </div>
-      </header>
+        <p className="lead">{data.lead}</p>
+        <nav className="gallery-switch" aria-label="Wybierz stylistkę">
+          {Object.entries(GALLERIES).map(([key, { name }]) => (
+            <Link
+              to={`/galeria/${key}`}
+              state={{ keepScroll: true }}
+              className={key === stylistka ? 'active' : undefined}
+              aria-current={key === stylistka ? 'page' : undefined}
+              key={key}
+            >
+              {name}
+            </Link>
+          ))}
+        </nav>
+      </div>
 
-      <section className="section" style={{ paddingTop: 16, paddingBottom: 80 }}>
+      <section className="section section--gallery" aria-label={data.heading}>
         <div className="gallery-grid">
-          {data.tiles.map((tile) => (
+          {data.tiles.map(({ label, tall, wide }) => (
             <div
-              key={tile.label}
+              key={label}
               className={[
-                'gallery-tile',
                 'photo-frame',
-                tile.tall ? 'gallery-tile--tall' : '',
-                tile.wide ? 'gallery-tile--wide' : '',
+                tall && 'gallery-tile--tall',
+                wide && 'gallery-tile--wide',
               ].filter(Boolean).join(' ')}
             >
-              <Photo label={tile.label} alt={tile.label} />
+              <Photo label={label} alt={label} />
             </div>
           ))}
         </div>
         <p className="gallery-note">Galeria wkrótce zostanie uzupełniona o zdjęcia prac.</p>
       </section>
 
-      <section className="section" style={{ paddingBottom: 96 }}>
-        <div className="cta-banner">
-          <h2>{data.cta}</h2>
-          <a href={`tel:${data.phone.tel}`} className="pill pill--light">{data.phone.display}</a>
-        </div>
-      </section>
-
-      <Footer
-        variant="short"
-        links={[
-          { to: '/', label: 'Strona główna' },
-          { to: `/galeria/${other}`, label: `Galeria ${GALLERIES[other].name === 'Aga' ? 'Agi' : 'Gosi'}` },
-          { to: '/kontakt', label: 'Kontakt' },
-        ]}
+      <Cta
+        title={data.cta}
+        actions={<a href={`tel:${data.phone.tel}`} className="pill">{data.name} · {data.phone.display}</a>}
       />
     </>
   )

@@ -1,43 +1,67 @@
 export const PHONES = {
-  aga: { tel: '+48514441942', display: '514 441 942', name: 'Aga Olszówka' },
-  gosia: { tel: '+48695011549', display: '695 011 549', name: 'Małgorzata Borowska' },
+  aga: { tel: '+48514441942', display: '514 441 942', name: 'Aga Olszówka', short: 'Aga', dative: 'Agi' },
+  gosia: { tel: '+48695011549', display: '695 011 549', name: 'Małgorzata Borowska', short: 'Gosia', dative: 'Gosi' },
 }
 
 export const ADDRESS = {
-  short: '11-go Listopada 76, Brzostek',
-  full: '11-go Listopada 76, 39-230 Brzostek',
+  street: 'ul. 11 Listopada 76',
+  postalCode: '39-230',
+  city: 'Brzostek',
 }
+
+// days/opens/closes trafiają do danych dla Google (src/seo.js), reszta na stronę.
+export const HOURS = [
+  {
+    label: 'Poniedziałek – piątek',
+    short: 'Pn–pt',
+    hours: '8:00–18:00',
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:00',
+    closes: '18:00',
+  },
+  { label: 'Sobota', short: 'Sobota', hours: '8:00–14:00', days: ['Saturday'], opens: '08:00', closes: '14:00' },
+  { label: 'Niedziela', short: 'Niedziela', hours: 'zamknięte' },
+]
+
+// Wpisz adresy profili salonu, a linki pojawią się w stopce i na stronie Kontakt, np.:
+// { name: 'Facebook', url: 'https://www.facebook.com/nazwa-profilu' }
+export const SOCIALS = []
+
+export const RATINGS = [
+  { value: '5,0', count: '52 opinie', place: 'Strefa Włosów' },
+  { value: '4,6', count: '29 opinii', place: 'MB Salon Fryzur' },
+]
 
 export const REVIEWS = [
   {
     text: 'Polecam z całego serca Panią Agnieszkę — przemiła osoba i świetnie wykonuje usługi. Mając włosy blond byłam u mnóstwa fryzjerów i nikt nigdy nie zrobił mi tak dobrego koloru.',
     name: 'Natalia Kaliniecka',
-    meta: ' · Google · 3 mies. temu',
+    source: 'Google',
   },
   {
     text: 'Przesympatyczna Pani, niska cena i wysoka jakość obsługi oraz warsztatu! Serdecznie polecam i chętnie umówię następny termin, jeśli tylko będę w pobliżu.',
     name: 'Ignacy',
-    meta: ' · Google · 2 mies. temu',
+    source: 'Google',
   },
   {
     text: 'Bardzo polecam Agę — świetny fryzjer, pełen pasji i zaangażowania, cierpliwy i dbający o każdy detal. Zawsze wychodzę bardzo zadowolona.',
     name: 'Agnieszka Dziedzic',
-    meta: ' · Google · 2 mies. temu',
+    source: 'Google',
   },
   {
     text: 'Salon fryzur MB to miejsce, w którym profesjonalizm łączy się z prawdziwą pasją do fryzjerstwa. Miałam przyjemność skorzystać z usług Pani Gosi już kilkukrotnie.',
     name: 'Mariola',
-    meta: ' · Google',
+    source: 'Google, MB Salon Fryzur',
   },
   {
     text: 'Wspaniałe miejsce, w którym można się odprężyć. Łatwy dojazd, parking pod salonem. Właścicielka to jednym słowem Czarodziejka! Kolor, który mi zrobiła — rewelacja.',
     name: 'Amanda J',
-    meta: ' · Google',
+    source: 'Google',
   },
   {
     text: 'Super podejście do klienta. Na start dostałam pyszną kawkę. Do tego świetna fryzura — na pewno wrócę.',
     name: 'Anita Pokrzywa',
-    meta: ' · Google',
+    source: 'Google',
   },
 ]
 
@@ -64,9 +88,9 @@ export const OFFER = [
   },
   {
     title: 'Koloryzacja',
-    desc: 'Nowoczesne techniki — od odświeżenia koloru po pełną metamorfozę.',
+    desc: 'Balayage (balejaż), kolor i refleksy — od odświeżenia po pełną metamorfozę.',
     lengthItems: [
-      ['Baleyage', [160, 190, 220, 250]],
+      ['Balayage', [160, 190, 220, 250]],
       ['Globalne', [180, 200, 230, 260]],
       ['Kolor', [90, 110, 120, 160]],
       ['Kolor + Reflex', [100, 130, 140, 180]],
@@ -79,25 +103,52 @@ export const OFFER = [
       ['Upięcia', '150 zł'],
       ['Fale Hollywood / Loki objętościowe', '180 zł'],
     ],
-    note: '* Oferujemy pakiety dojazdowe',
+    note: 'Oferujemy pakiety dojazdowe',
   },
   {
     title: 'Zabiegi',
     desc: 'Regeneracja i wygładzenie — nanoplastia i keratynowe prostowanie.',
     lengthItems: [
       ['Nanoplastia', [180, 350, 600, 750]],
-      ['Keratyna', [180, 350, 600, 750]],
+      ['Keratynowe prostowanie', [180, 350, 600, 750]],
     ],
   },
   {
     title: 'Trwała organiczna',
-    desc: 'Trwałe fale i loki na bazie organicznej.',
+    desc: 'Trwała ondulacja na bazie organicznej — fale i loki.',
     lengthItems: [
       ['Damska', [180, 220, 250, 300]],
     ],
     items: [
       ['Męska', '80 zł'],
     ],
+  },
+]
+
+export const FAQ = [
+  {
+    q: 'Jak umówić wizytę?',
+    a: 'Zadzwoń do wybranej stylistki, Agi albo Gosi, lub wpadnij do salonu i ustal termin na miejscu.',
+  },
+  {
+    q: 'Od czego zależy cena koloryzacji?',
+    a: 'Od długości włosów, w skali od 1 (krótkie) do 4 (bardzo długie). Sam kolor kosztuje od 90 do 160 zł, balayage od 160 do 250 zł. Wszystkie ceny są w zakładce Oferta.',
+  },
+  {
+    q: 'Czy można przejść z ciemnych włosów na blond?',
+    a: 'Tak, robimy dekoloryzacje i większe metamorfozy. Zaczynamy od rozmowy i obejrzenia włosów, dlatego powiedz przez telefon, czym i kiedy były ostatnio farbowane.',
+  },
+  {
+    q: 'Czy strzyżecie mężczyzn i dzieci?',
+    a: 'Tak. Strzyżemy kobiety, mężczyzn i dzieci.',
+  },
+  {
+    q: 'Czy dojeżdżacie z fryzurą na ślub lub inną okazję?',
+    a: 'Tak, mamy pakiety dojazdowe. Zadzwoń, podaj datę i miejscowość, a ustalimy szczegóły.',
+  },
+  {
+    q: 'Gdzie zaparkować?',
+    a: 'Parking jest przy salonie. Znajdziesz nas na parterze budynku, w którym są Żabka i kebab Desperados.',
   },
 ]
 

@@ -1,16 +1,20 @@
-// Placeholder zdjęcia — gdy klient dostarczy fotografie, wystarczy podać src.
-export default function Photo({ src, alt = '', label }) {
+// Zdjęcie albo — dopóki go nie ma — ozdobna ramka z monogramem lub podpisem.
+// priority: zdjęcie widoczne od razu po wejściu (hero), ładowane bez opóźnienia.
+export default function Photo({ src, alt = '', label, monogram, priority = false }) {
   if (src) {
-    return <img className="photo" src={src} alt={alt} loading="lazy" />
+    return (
+      <img
+        className="photo"
+        src={src}
+        alt={alt}
+        decoding="async"
+        {...(priority ? { fetchpriority: 'high' } : { loading: 'lazy' })}
+      />
+    )
   }
   return (
-    <div className="photo-placeholder" role="img" aria-label={alt || label}>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <circle cx="8.5" cy="8.5" r="1.5" />
-        <path d="m21 15-5-5L5 21" />
-      </svg>
+    <div className="photo-placeholder" aria-hidden={label ? undefined : true}>
+      {monogram && <span className="photo-monogram">{monogram}</span>}
       {label && <span>{label}</span>}
     </div>
   )
