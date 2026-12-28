@@ -1,6 +1,9 @@
+import logoAga from './assets/logo-aga.webp'
+import logoGosia from './assets/logo-gosia.webp'
+
 export const PHONES = {
-  aga: { tel: '+48514441942', display: '514 441 942', name: 'Aga Olszówka', short: 'Aga', dative: 'Agi' },
-  gosia: { tel: '+48695011549', display: '695 011 549', name: 'Małgorzata Borowska', short: 'Gosia', dative: 'Gosi' },
+  aga: { tel: '+48514441942', display: '514 441 942', name: 'Aga Olszówka', short: 'Aga', dative: 'Agi', logo: logoAga },
+  gosia: { tel: '+48695011549', display: '695 011 549', name: 'Małgorzata Borowska', short: 'Gosia', dative: 'Gosi', logo: logoGosia },
 }
 
 export const ADDRESS = {

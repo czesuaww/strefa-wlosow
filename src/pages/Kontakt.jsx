@@ -1,5 +1,5 @@
-import CallButtons from '../components/CallButtons'
 import Directions from '../components/Directions'
+import CallPlates from '../components/CallPlates'
 import { ADDRESS, FAQ, HOURS, SOCIALS } from '../data'
 
 export default function Kontakt() {
@@ -18,7 +18,7 @@ export default function Kontakt() {
         <div className="contact-cards">
           <div className="card">
             <h2 className="card-label">Telefon</h2>
-            <CallButtons />
+            <CallPlates />
             <p className="contact-note">
               Powiedz, jakiej usługi potrzebujesz i jak długie masz włosy — łatwiej
               będzie podać cenę i dobrać termin.

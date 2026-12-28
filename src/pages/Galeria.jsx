@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import Photo from '../components/Photo'
+import { CallButton } from '../components/CallButtons'
 import Cta from '../components/Cta'
 import NotFound from './NotFound'
 import { GALLERIES } from '../data'
@@ -13,6 +14,7 @@ export default function Galeria() {
     <>
       <div className="page-head">
         <p className="eyebrow">Galeria</p>
+        <img className="gallery-logo" src={data.phone.logo} alt="" width="480" height="360" decoding="async" />
         <h1>{data.heading}</h1>
         <p className="lead">{data.lead}</p>
         <nav className="gallery-switch" aria-label="Wybierz stylistkę">
@@ -48,10 +50,7 @@ export default function Galeria() {
         <p className="gallery-note">Galeria wkrótce zostanie uzupełniona o zdjęcia prac.</p>
       </section>
 
-      <Cta
-        title={data.cta}
-        actions={<a href={`tel:${data.phone.tel}`} className="pill">{data.name} · {data.phone.display}</a>}
-      />
+      <Cta title={data.cta} actions={<CallButton phone={data.phone} className={`call call--${stylistka}`} />} />
     </>
   )
 }

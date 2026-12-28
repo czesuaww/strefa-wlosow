@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Photo from '../components/Photo'
-import CallButtons from '../components/CallButtons'
+import CallPlates from '../components/CallPlates'
 import Cta from '../components/Cta'
 import { ADDRESS, RATINGS, REVIEWS } from '../data'
 
@@ -70,21 +70,20 @@ export default function Home() {
             precyzyjne strzyżenia i stylizacje na każdą okazję — dla kobiet,
             mężczyzn i dzieci.
           </p>
-          <p className="hero-call">Zadzwoń i umów wizytę</p>
-          <CallButtons />
+          <CallPlates />
           <Link to="/oferta" className="link-underline">Zobacz cennik</Link>
-          <ul className="hero-stats">
-            {RATINGS.map(({ person, place, value, count, url }) => (
-              <li key={person}>
-                <a href={url} className="hero-stat" target="_blank" rel="noreferrer">
-                  <span className="hero-stat-value"><span aria-hidden="true">★</span> {value}</span>
-                  <span className="hero-stat-label">{person} · {place}</span>
-                  <span className="hero-stat-label hero-stat-link">Google · {count}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
+        <ul className="hero-stats">
+          {RATINGS.map(({ person, place, value, count, url }) => (
+            <li key={person}>
+              <a href={url} className="hero-stat" target="_blank" rel="noreferrer">
+                <span className="hero-stat-value"><span aria-hidden="true">★</span> {value}</span>
+                <span className="hero-stat-label">{person} · {place}</span>
+                <span className="hero-stat-label hero-stat-link">Google · {count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <div className="hero-img photo-frame">
           <Photo monogram="SW" alt="Salon Strefa Włosów w Brzostku" priority />
         </div>
@@ -151,19 +150,12 @@ export default function Home() {
         </div>
       </section>
 
-      <Cta
-        title="Zapraszamy do Strefy Włosów"
-        actions={(
-          <div className="cta-actions">
-            <CallButtons />
-            <Link to="/kontakt">Dojazd i godziny otwarcia →</Link>
-          </div>
-        )}
-      >
+      <Cta title="Zapraszamy do Strefy Włosów">
         {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city} — parter budynku, w którym
-        znajdziesz też Żabkę i kebab Desperados.{' '}
+        znajdziesz też Żabkę <span className="nowrap">i kebab</span> Desperados.{' '}<br />
         <span className="nowrap">Pn–pt 8:00–18:00</span>,{' '}
-        <span className="nowrap">sob. 8:00–14:00</span>.
+        <span className="nowrap">sob. 8:00–14:00</span>.{' '}<br />
+        <Link to="/kontakt" className="cta-link">Dojazd i godziny otwarcia →</Link>
       </Cta>
     </>
   )

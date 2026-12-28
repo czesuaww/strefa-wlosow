@@ -15,8 +15,9 @@ npm run preview  # podgląd builda
 ## Struktura
 
 - `src/pages/` — podstrony: Home, Oferta, Galeria (Aga/Gosia), ONas, Kontakt, NotFound
-- `src/components/` — Nav, Footer, Photo, Cta, CallButtons, CallBar (pasek na telefonie), Directions (mapa)
+- `src/components/` — Nav, Footer, Photo, Cta, CallButtons (numery z logo), CallPlates (złote tabliczki: strona główna i Kontakt), CallBar (pasek na telefonie), Directions (mapa)
 - `src/data.js` — treści: telefony, adres, godziny, cennik, opinie, częste pytania, galeria
+- `src/assets/` — loga Agi i Gosi, podpięte w `src/data.js` → `PHONES`
 - `src/seo.js` — tytuły i opisy podstron, dane o salonie dla Google
 - `src/index.css` — wszystkie style (tokeny w `:root`), `src/fonts/` — fonty
 - `scripts/prerender.mjs` — zamienia build na osobny plik HTML dla każdej podstrony
