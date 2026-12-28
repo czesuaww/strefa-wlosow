@@ -22,7 +22,23 @@ const SERVICES = [
 
 const PLACES = Object.fromEntries(RATINGS.map(({ person, place }) => [person, place]))
 const SHOWN_REVIEWS = 6
+const MIN_PER_PERSON = 2
 let drawnReviews = null
+
+function shuffle(list) {
+  const pool = [...list]
+  return list.map(() => pool.splice(Math.floor(Math.random() * pool.length), 1)[0])
+}
+
+// Najpierw po dwie opinie o Adze i o Gosi, potem dowolne z reszty, na końcu mieszamy kolejność.
+function drawReviews() {
+  const shuffled = shuffle(REVIEWS)
+  const sure = Object.keys(PLACES).flatMap((person) =>
+    shuffled.filter((review) => review.person === person).slice(0, MIN_PER_PERSON),
+  )
+  const rest = shuffled.filter((review) => !sure.includes(review))
+  return shuffle([...sure, ...rest].slice(0, SHOWN_REVIEWS))
+}
 
 // Losowanie dopiero w przeglądarce: gotowy HTML zawsze ma pierwsze opinie z listy, więc
 // zgadza się z Reactem. Zestaw zmienia się przy każdym wejściu na stronę, a przy
@@ -31,13 +47,7 @@ function useRandomReviews() {
   const [reviews, setReviews] = useState(drawnReviews ?? REVIEWS.slice(0, SHOWN_REVIEWS))
 
   useEffect(() => {
-    if (!drawnReviews) {
-      const pool = [...REVIEWS]
-      drawnReviews = Array.from(
-        { length: SHOWN_REVIEWS },
-        () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
-      )
-    }
+    drawnReviews ??= drawReviews()
     setReviews(drawnReviews)
   }, [])
 
